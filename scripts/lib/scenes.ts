@@ -5,11 +5,15 @@ import type { Scene } from "../../src/types";
 export const SCENE_ID = /^[a-zA-Z0-9-]+$/;
 const DIRS = ["prompts", "prompts/privados"];
 
+/** Arquivos de episódio Psiquê (timeline / cenas de IA) não são cenas curtas. */
+const isSceneFile = (f: string) =>
+  f.endsWith(".json") && !f.endsWith(".timeline.json") && !f.endsWith("-ai-scenes.json");
+
 /** Lista todos os JSON de cena (públicos e privados). */
 export function listSceneFiles(): string[] {
   return DIRS.flatMap((dir) =>
     existsSync(dir)
-      ? readdirSync(dir).filter((f) => f.endsWith(".json")).sort().map((f) => path.join(dir, f))
+      ? readdirSync(dir).filter(isSceneFile).sort().map((f) => path.join(dir, f))
       : [],
   );
 }

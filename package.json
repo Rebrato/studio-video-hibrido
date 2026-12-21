@@ -4,12 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx scripts/sync-scenes.ts && remotion studio",
+    "dev": "tsx scripts/sync-scenes.ts && tsx scripts/sync-psique.ts && remotion studio",
     "render": "tsx scripts/render.ts",
     "generate:ai": "tsx scripts/generate-assets.ts",
     "generate:image": "tsx scripts/generate-assets.ts --so-imagem",
     "generate:mock": "tsx scripts/generate-mock.ts",
-    "scenes": "tsx scripts/sync-scenes.ts"
+    "scenes": "tsx scripts/sync-scenes.ts",
+    "psique:sync": "tsx scripts/sync-psique.ts",
+    "psique:audio": "tsx scripts/extract-scratch-audio.ts",
+    "psique:mock": "tsx scripts/generate-psique-assets.ts --mock",
+    "psique:ai": "tsx scripts/generate-psique-assets.ts --ai"
   },
   "dependencies": {
     "@fal-ai/client": "^1.10.1",

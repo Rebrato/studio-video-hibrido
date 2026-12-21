@@ -11,6 +11,9 @@ node_modules/
 # Mídia gerada
 out/*
 !out/.gitkeep
+*.wav
+*.mp3
+*.m4a
 public/assets/*.mp4
 public/assets/*.png
 public/assets/*.jpg
@@ -20,8 +23,12 @@ public/assets/*.webp
 entradas/*
 !entradas/.gitkeep
 
+# Mídia privada de episódios (áudio, ilustrações, clipes, MP4s) — nunca sobe
+public/assets/privados/
+
 # Gerado automaticamente a partir de prompts/
 src/scenes.generated.ts
+src/psique/episodes.generated.ts
 
 # Roteiros confidenciais (nunca sobem para o GitHub público)
 prompts/privados/*
